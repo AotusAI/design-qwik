@@ -6,7 +6,7 @@ The Qwik City design adapter as a plugin. It is the same adapter that ships buil
 
 - `adapter/qwik.json`: detection rules, the dev server, click-to-source mappings, styling and token sinks, promote targets and the production strip check.
 - `skills/qwik-design/SKILL.md`: the stack's edit rules, given to the agent for Design Mode edits.
-- `fixtures/qwik/`: the fixture `aotus plugin test` checks the adapter against.
+- `fixtures/qwik/fixture.json`: the fixture `aotus plugin test` checks the adapter against, with its project, rendered pages and production output inlined as text maps (the package carries no stack source files).
 
 ## Helpers
 

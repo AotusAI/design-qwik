@@ -14,5 +14,18 @@
         }
       ]
     }
-  ]
+  ],
+  "project": {
+    "package.json": "{\n  \"name\": \"fixture\",\n  \"private\": true,\n  \"dependencies\": {},\n  \"devDependencies\": {\n    \"@builder.io/qwik\": \"^1.9.0\",\n    \"@builder.io/qwik-city\": \"^1.9.0\",\n    \"vite\": \"^5.0.0\"\n  }\n}\n",
+    "src/components/card/card.tsx": "export const Card = component$(() => {\n  return <div class=\"card\">Card</div>;\n});\n",
+    "src/root.tsx": "export default () => null;\n",
+    "src/routes/index.tsx": "export default component$(() => {\n  return <h1 class=\"title\">Qwik home</h1>;\n});\n",
+    "vite.config.ts": "export default {};\n"
+  },
+  "production": {
+    "dist/build/q-app.js": "export const a = 1;\n"
+  },
+  "rendered": {
+    "index.html": "<body><h1 id=\"title\" data-qwik-inspector=\"src/routes/index.tsx:2:10\" class=\"title\">Qwik home</h1><div id=\"card\" data-qwik-inspector=\"src/components/card/card.tsx:2:10\" class=\"card\">Card</div></body>\n"
+  }
 }
