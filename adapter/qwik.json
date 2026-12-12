@@ -1,0 +1,114 @@
+{
+  "id": "qwik",
+  "name": "Qwik City",
+  "version": "1.0.0",
+  "tier": 3,
+  "beats": [
+    "react-vite",
+    "html-tailwind"
+  ],
+  "description": "Qwik and Qwik City apps.",
+  "detect": {
+    "files": [
+      "vite.config.{ts,js}",
+      "src/routes/**/index.{tsx,jsx}",
+      "src/root.tsx"
+    ],
+    "deps": [
+      "@builder.io/qwik",
+      "@builder.io/qwik-city",
+      "@qwik.dev/core"
+    ],
+    "weights": {
+      "file": 0.2,
+      "dep": 0.5
+    }
+  },
+  "devServer": {
+    "command": "npm run dev",
+    "url": "http://localhost:5173",
+    "alternatives": [
+      {
+        "when": "pnpm-lock.yaml",
+        "command": "pnpm run dev"
+      },
+      {
+        "when": "yarn.lock",
+        "command": "yarn dev"
+      },
+      {
+        "when": "bun.lock{,b}",
+        "command": "bun run dev"
+      }
+    ]
+  },
+  "mapping": [
+    {
+      "kind": "devtools",
+      "hook": "qwik-locator"
+    },
+    {
+      "kind": "search"
+    }
+  ],
+  "components": {
+    "globs": [
+      "src/components/**/*.{tsx,jsx}"
+    ],
+    "exclude": [
+      "**/*.test.*"
+    ],
+    "kind": "qwik-component"
+  },
+  "styling": [
+    {
+      "glob": "*.module.{css,scss}",
+      "kind": "css-modules"
+    },
+    {
+      "glob": "*.{tsx,jsx}",
+      "kind": "tailwind"
+    }
+  ],
+  "tokenSinks": [
+    {
+      "kind": "css-vars",
+      "path": "src/global.css"
+    }
+  ],
+  "stripCheck": {
+    "build": [
+      "npm run build"
+    ],
+    "outputGlobs": [
+      "dist/**/*.{js,html}",
+      "server/**/*.js"
+    ],
+    "forbidden": [
+      "data-qwik-inspector"
+    ]
+  },
+  "promote": {
+    "routeFile": "src/routes/{route}/index.tsx",
+    "indexFile": "src/routes/index.tsx",
+    "componentFile": "src/components/{kebab}/{kebab}.tsx",
+    "assetDir": "public/assets/",
+    "assetUrl": "/assets/",
+    "fontDir": "public/fonts/",
+    "fontInstall": "font-face",
+    "fontCss": "src/fonts.css",
+    "motion": "css",
+    "rules": "Write export default component$(() => ...) and export const head for the title. Reuse components from components.json."
+  },
+  "readOnly": [
+    {
+      "glob": "vendor/**",
+      "message": "Dependencies are never edited; override in your own code."
+    },
+    {
+      "glob": "node_modules/**",
+      "message": "Dependencies are never edited; override in your own code."
+    }
+  ],
+  "editRulesFile": "skills/qwik-design/SKILL.md"
+}

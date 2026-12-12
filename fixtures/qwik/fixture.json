@@ -1,0 +1,18 @@
+{
+  "adapter": "qwik",
+  "pages": [
+    {
+      "html": "rendered/index.html",
+      "clicks": [
+        {
+          "id": "title",
+          "expect": "src/routes/index.tsx:2"
+        },
+        {
+          "id": "card",
+          "expect": "src/components/card/card.tsx:2"
+        }
+      ]
+    }
+  ]
+}
